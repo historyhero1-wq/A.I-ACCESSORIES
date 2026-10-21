@@ -1,6 +1,8 @@
-const apiBaseUrl =
-  import.meta.env.VITE_API_BASE_URL?.replace(/\/$/, '') ??
-  'http://localhost/RCA/backend/api'
+const rawApiBaseUrl =
+  import.meta.env.VITE_API_BASE_URL?.replace(/\/$/, '') ||
+  'http://localhost/abid%20bahi%20project/acceserios%20website/backend/api'
+
+const apiBaseUrl = rawApiBaseUrl.replace(/Rims-Craftie-Area-FullStack-EC-React-PHP-Mysql/gi, 'acceserios%20website')
 
 export function resolveImageUrl(image: string): string {
   if (!image?.trim()) {

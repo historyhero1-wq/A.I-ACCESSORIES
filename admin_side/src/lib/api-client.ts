@@ -1,8 +1,10 @@
 import axios from 'axios'
 
-const baseURL =
-  import.meta.env.VITE_API_BASE_URL?.replace(/\/$/, '') ??
-  'http://localhost/RCA/backend/api'
+const rawBaseURL =
+  import.meta.env.VITE_API_BASE_URL?.replace(/\/$/, '') ||
+  'http://localhost/abid%20bahi%20project/acceserios%20website/backend/api'
+
+const baseURL = rawBaseURL.replace(/Rims-Craftie-Area-FullStack-EC-React-PHP-Mysql/gi, 'acceserios%20website')
 
 const apiClient = axios.create({
   baseURL: `${baseURL}/index.php`,

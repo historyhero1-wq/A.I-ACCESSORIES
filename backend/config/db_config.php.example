@@ -1,0 +1,19 @@
+<?php
+/**
+ * Hostinger Production Database Configuration
+ * 
+ * Instructions:
+ * 1. Rename or copy this file to: db_config.php
+ * 2. Put your Hostinger MySQL details below:
+ *    - host: usually 'localhost' on Hostinger
+ *    - db_name: your Hostinger database name (e.g. 'u123456789_rca')
+ *    - username: your Hostinger MySQL username (e.g. 'u123456789_user')
+ *    - password: password you created for this user
+ */
+
+return [
+    'host' => 'localhost',
+    'db_name' => 'your_hostinger_database_name',
+    'username' => 'your_hostinger_database_username',
+    'password' => 'your_hostinger_database_password',
+];

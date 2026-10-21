@@ -84,7 +84,8 @@ export type SaleCountdownSettings = {
  * Set this in Frontend/.env:
  * VITE_API_BASE_URL=http://localhost/RCA/backend/api
  */
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL?.replace(/\/$/, '');
+const RAW_API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || 'http://localhost/abid%20bahi%20project/acceserios%20website/backend/api').replace(/\/$/, '');
+const API_BASE_URL = RAW_API_BASE_URL.replace(/Rims-Craftie-Area-FullStack-EC-React-PHP-Mysql/gi, 'acceserios%20website');
 
 type BackendProduct = {
     id: number | string;

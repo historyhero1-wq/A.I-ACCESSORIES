@@ -1,27 +1,41 @@
 <?php
 // api/index.php
 
-header("Access-Control-Allow-Origin: *");
+// Dynamic & safe CORS handling
+$origin = $_SERVER['HTTP_ORIGIN'] ?? '*';
+header("Access-Control-Allow-Origin: " . ($origin ?: '*'));
+header("Access-Control-Allow-Credentials: true");
 header("Content-Type: application/json; charset=UTF-8");
 header("Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS");
-header("Access-Control-Max-Age: 3600");
-header("Access-Control-Allow-Headers: Content-Type, Access-Control-Allow-Headers, Authorization, X-Requested-With");
+header("Access-Control-Max-Age: 86400");
+header("Access-Control-Allow-Headers: Content-Type, Access-Control-Allow-Headers, Authorization, X-Requested-With, Origin, Accept");
 
+// Security Headers against Clickjacking, MIME-sniffing, XSS
+header("X-Content-Type-Options: nosniff");
+header("X-Frame-Options: SAMEORIGIN");
+header("X-XSS-Protection: 1; mode=block");
+header("Referrer-Policy: strict-origin-when-cross-origin");
+
+// Handle preflight OPTIONS request
 if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
-    http_response_code(200);
+    http_response_code(204);
     exit;
 }
 
 require_once __DIR__ . '/../config/database.php';
+require_once __DIR__ . '/helpers.php';
 
-// Get the path from the URL
+// Get the path from query string or PATH_INFO or request URI
 $path = isset($_GET['path']) ? $_GET['path'] : '';
-$pathParts = explode('/', trim($path, '/'));
+if (empty($path) && !empty($_SERVER['PATH_INFO'])) {
+    $path = trim($_SERVER['PATH_INFO'], '/');
+}
 
+$pathParts = explode('/', trim($path, '/'));
 $module = isset($pathParts[0]) ? $pathParts[0] : '';
 $action = isset($pathParts[1]) ? $pathParts[1] : '';
 
-// Simple Router
+// Router
 switch ($module) {
     case 'auth':
         require_once __DIR__ . '/auth/handler.php';
@@ -63,18 +77,25 @@ switch ($module) {
         if ($module === '') {
             http_response_code(200);
             echo json_encode([
-                "message" => "Craftie._.Area API is running",
+                "message" => "A.I Mobile Accessories API is active and running",
                 "status" => "ok",
-                "examples" => [
+                "version" => "2.0.0",
+                "endpoints" => [
                     "GET /api/index.php?path=products",
-                    "GET /api/products",
+                    "GET /api/index.php?path=categories",
+                    "GET /api/index.php?path=banners",
+                    "GET /api/index.php?path=settings",
                     "GET /api/ping.php",
                 ],
             ]);
             break;
         }
         http_response_code(404);
-        echo json_encode(["message" => "Endpoint not found.", "path" => $path]);
+        echo json_encode([
+            "status" => "error",
+            "message" => "Endpoint not found.",
+            "path" => $path
+        ]);
         break;
 }
 ?>
