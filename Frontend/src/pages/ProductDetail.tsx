@@ -28,6 +28,7 @@ import { fetchSaleCountdown } from "@/services/api";
 import { getProductUrl } from "@/lib/product-url";
 import { buildWhatsAppOrderUrl } from "@/lib/whatsapp-order";
 import { trackGAViewItem } from "@/lib/google-analytics";
+import { useSettings } from "@/context/SettingsContext";
 import {
   Dialog,
   DialogContent,
@@ -104,6 +105,7 @@ const ProductDetail = () => {
   const { addToCart } = useCart();
   const { isFavorite, toggleFavorite } = useFavorites();
   const { product, isLoading, error } = useProduct(slug);
+  const { settings } = useSettings();
   const { data: reviews = [], isLoading: isLoadingReviews } = useProductReviews(product?.id);
   const { data: saleCountdown } = useQuery({
     queryKey: ["sale-countdown"],

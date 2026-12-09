@@ -1,4 +1,5 @@
-import { CONTACT } from "@/lib/contact";
+import { formatWhatsAppDisplay, getWhatsAppUrl } from "@/lib/contact";
+import { useSettings } from "@/context/SettingsContext";
 
 const WhatsAppIcon = () => (
   <svg
@@ -11,6 +12,11 @@ const WhatsAppIcon = () => (
 );
 
 const WhatsAppButton = () => {
+  const { settings } = useSettings();
+  const whatsappNumber = settings.contact_whatsapp || settings.contact_phone;
+  const whatsappUrl = getWhatsAppUrl(whatsappNumber);
+  const whatsappDisplay = formatWhatsAppDisplay(whatsappNumber);
+
   return (
     <div className="whatsapp-float-wrap group fixed bottom-5 right-5 z-[90] flex items-center gap-3 sm:bottom-6 sm:right-6">
       <span
@@ -21,10 +27,10 @@ const WhatsAppButton = () => {
       </span>
 
       <a
-        href={CONTACT.whatsapp.url}
+        href={whatsappUrl}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={`Chat on WhatsApp at ${CONTACT.whatsapp.display}`}
+        aria-label={`Chat on WhatsApp at ${whatsappDisplay}`}
         className="whatsapp-float relative flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_4px_20px_rgba(37,211,102,0.45)] sm:h-[3.75rem] sm:w-[3.75rem]"
       >
         <span className="whatsapp-ring absolute inset-0 rounded-full bg-[#25D366]" aria-hidden />

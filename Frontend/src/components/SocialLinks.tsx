@@ -1,4 +1,4 @@
-import { CONTACT } from "@/lib/contact";
+import { CONTACT, getWhatsAppUrl } from "@/lib/contact";
 
 /* ─── Branded SVG Icons ─────────────────────────────────────── */
 
@@ -50,13 +50,6 @@ export const socialLinkItems = [
     color: "hover:bg-black hover:border-black hover:text-white",
     title: "TikTok پر ہمیں فالو کریں",
   },
-  {
-    label: "WhatsApp",
-    href: CONTACT.whatsapp.url,
-    icon: WhatsAppIcon,
-    color: "hover:bg-[#25D366] hover:border-[#25D366] hover:text-white",
-    title: "واٹس ایپ پر آرڈر کریں",
-  },
 ] as const;
 
 /* ─── SocialLinks Component ─────────────────────────────────── */
@@ -66,6 +59,7 @@ type SocialLinksProps = {
   iconClassName?: string;
   size?: "sm" | "md" | "lg";
   variant?: "default" | "colored" | "minimal";
+  whatsappNumber?: string;
 };
 
 const SocialLinks = ({
@@ -73,8 +67,19 @@ const SocialLinks = ({
   iconClassName = "",
   size = "md",
   variant = "default",
+  whatsappNumber,
 }: SocialLinksProps) => {
   const iconSize = size === "sm" ? 16 : size === "lg" ? 22 : 18;
+  const items = [
+    ...socialLinkItems,
+    {
+      label: "WhatsApp",
+      href: getWhatsAppUrl(whatsappNumber),
+      icon: WhatsAppIcon,
+      color: "hover:bg-[#25D366] hover:border-[#25D366] hover:text-white",
+      title: "واٹس ایپ پر آرڈر کریں",
+    },
+  ] as const;
 
   const baseClass =
     variant === "minimal"
@@ -86,7 +91,7 @@ const SocialLinks = ({
 
   return (
     <div className={`flex items-center gap-3 ${className}`}>
-      {socialLinkItems.map(({ label, href, icon: Icon, color, title }) => (
+      {items.map(({ label, href, icon: Icon, color, title }) => (
         <a
           key={label}
           href={href}

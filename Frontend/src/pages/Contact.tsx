@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "@/hooks/use-toast";
-import { CONTACT } from "@/lib/contact";
+import { CONTACT, formatWhatsAppDisplay, getWhatsAppUrl } from "@/lib/contact";
 import { useSettings } from "@/context/SettingsContext";
 import { validatePhoneNumber } from "@/lib/phone-validation";
 import { trackGALead } from "@/lib/google-analytics";
@@ -46,10 +46,8 @@ const Contact = () => {
       title: "WhatsApp",
       description: "Message us for orders, product questions, or support.",
       action: {
-        label: settings.contact_phone || settings.contact_whatsapp || CONTACT.whatsapp.display,
-        href: settings.contact_whatsapp
-          ? `https://wa.me/${settings.contact_whatsapp.replace(/[^0-9]/g, "")}`
-          : CONTACT.whatsapp.url,
+        label: settings.contact_phone || formatWhatsAppDisplay(settings.contact_whatsapp) || CONTACT.whatsapp.display,
+        href: getWhatsAppUrl(settings.contact_whatsapp || settings.contact_phone),
         external: true,
       },
     },

@@ -5,7 +5,8 @@ import HomeCategoryProductGrid from "@/components/HomeCategoryProductGrid";
 import TestimonialSlider from "@/components/TestimonialSlider";
 import { useHomeCategorySections } from "@/hooks/useHomeCategorySections";
 import { useStoreCategories } from "@/hooks/useStoreCategories";
-import { CONTACT } from "@/lib/contact";
+import { getWhatsAppUrl } from "@/lib/contact";
+import { useSettings } from "@/context/SettingsContext";
 import { ArrowRight, Shield, Truck, RotateCcw, Star } from "lucide-react";
 
 // MicroTech-style categories with REAL images
@@ -92,6 +93,8 @@ const Index = () => {
     isLoading: shopCategoriesLoading,
     error: shopCategoriesError,
   } = useStoreCategories();
+  const { settings } = useSettings();
+  const whatsappUrl = getWhatsAppUrl(settings.contact_whatsapp || settings.contact_phone);
 
   const displayCategories: CategoryItem[] = shopCategories.map((category) => ({
     title: category.name,
@@ -294,7 +297,7 @@ const Index = () => {
                 SHOP ALL PRODUCTS <ArrowRight size={14} />
               </Link>
               <a
-                href={CONTACT.whatsapp.url}
+                href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 border border-gray-600 px-8 py-4 text-xs font-bold tracking-widest text-gray-300 uppercase hover:border-gray-400 hover:text-white transition-all"

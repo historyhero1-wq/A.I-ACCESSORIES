@@ -1,4 +1,4 @@
-import { CONTACT } from "@/lib/contact";
+import { getWhatsAppUrl } from "@/lib/contact";
 
 type WhatsAppOrderDetails = {
   productName: string;
@@ -7,6 +7,7 @@ type WhatsAppOrderDetails = {
   selectedOption?: string;
   productUrl?: string;
   category?: string;
+  whatsappNumber?: string;
 };
 
 export function buildWhatsAppOrderUrl(details: WhatsAppOrderDetails): string {
@@ -25,5 +26,5 @@ export function buildWhatsAppOrderUrl(details: WhatsAppOrderDetails): string {
     ...(details.productUrl ? [`Link: ${details.productUrl}`] : []),
   ];
 
-  return `${CONTACT.whatsapp.url}?text=${encodeURIComponent(lines.join("\n"))}`;
+  return `${getWhatsAppUrl(details.whatsappNumber)}?text=${encodeURIComponent(lines.join("\n"))}`;
 }

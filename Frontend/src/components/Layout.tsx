@@ -22,7 +22,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import PurchaseNotificationToast from "@/components/PurchaseNotificationToast";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import SocialLinks from "@/components/SocialLinks";
-import { CONTACT } from "@/lib/contact";
+import { CONTACT, formatWhatsAppDisplay, getWhatsAppUrl } from "@/lib/contact";
 import { useSettings } from "@/context/SettingsContext";
 import {
   CollectionsMegaMenuRoot,
@@ -53,6 +53,8 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
   const { user, logout } = useAuth();
   const { settings } = useSettings();
   const location = useLocation();
+  const whatsappUrl = getWhatsAppUrl(settings.contact_whatsapp || settings.contact_phone);
+  const whatsappDisplay = formatWhatsAppDisplay(settings.contact_whatsapp || settings.contact_phone);
 
   const handleLogoClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     if (location.pathname === "/") {
@@ -388,11 +390,11 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
 
               {/* Footer */}
               <div className="shrink-0 border-t border-gray-100 bg-gray-50 px-5 py-4">
-                <a href={CONTACT.whatsapp.url} target="_blank" rel="noopener noreferrer"
+                <a href={whatsappUrl} target="_blank" rel="noopener noreferrer"
                   className="mb-3 flex items-center justify-center gap-2 rounded-xl bg-green-500 px-4 py-3 text-xs font-bold text-white">
                   <MessageCircle size={15} /> Chat on WhatsApp
                 </a>
-                <SocialLinks className="justify-center" size="sm" variant="colored" />
+                <SocialLinks className="justify-center" size="sm" variant="colored" whatsappNumber={settings.contact_whatsapp || settings.contact_phone} />
               </div>
             </motion.aside>
           </>
@@ -427,7 +429,7 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
               <p className="text-sm text-gray-400 leading-relaxed mb-4">
                 Quality Products • Honest Service • Customer Satisfaction
               </p>
-              <SocialLinks variant="default" size="md" />
+              <SocialLinks variant="default" size="md" whatsappNumber={settings.contact_whatsapp || settings.contact_phone} />
               <a href={CONTACT.email.mailto}
                 className="mt-3 inline-block text-sm text-gray-400 hover:text-white transition-colors">
                 {CONTACT.email.address}
@@ -453,9 +455,9 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
                   <Link key={label} to={path}
                     className="text-sm text-gray-400 hover:text-white transition-colors">{label}</Link>
                 ))}
-                <a href={CONTACT.whatsapp.url} target="_blank" rel="noopener noreferrer"
+                <a href={whatsappUrl} target="_blank" rel="noopener noreferrer"
                   className="text-sm text-gray-400 hover:text-white transition-colors">
-                  WhatsApp: {CONTACT.whatsapp.display}
+                  WhatsApp: {whatsappDisplay}
                 </a>
               </div>
             </div>

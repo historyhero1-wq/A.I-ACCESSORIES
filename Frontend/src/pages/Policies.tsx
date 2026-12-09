@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
-import { CONTACT } from "@/lib/contact";
+import { getWhatsAppUrl } from "@/lib/contact";
+import { useSettings } from "@/context/SettingsContext";
 import { Shield, RotateCcw, AlertCircle, Package, Zap, Headphones, Truck, PhoneCall, Video, X, CheckCircle2, FileText, UserCheck } from "lucide-react";
 
 const policies = [
@@ -153,6 +154,7 @@ const typeConfig = {
 };
 
 const Policies = () => {
+  const { settings } = useSettings();
   return (
     <div className="min-h-screen bg-background">
       {/* Hero Header */}
@@ -278,7 +280,7 @@ const Policies = () => {
                 For any questions regarding returns, exchanges, or warranty claims, please contact us directly.
               </p>
               <a
-                href={CONTACT.whatsapp.url}
+                href={getWhatsAppUrl(settings.contact_whatsapp || settings.contact_phone)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-xl px-6 py-3 font-nav text-sm font-bold tracking-wide uppercase transition-all duration-300 hover:scale-105"
