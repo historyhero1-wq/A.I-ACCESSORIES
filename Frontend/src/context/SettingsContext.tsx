@@ -33,8 +33,8 @@ export interface SiteSettingsData {
 const DEFAULT_SETTINGS: SiteSettingsData = {
   store_name: "A.I MOBILE ACCESSORIES",
   store_tagline: "Premium Quality Mobile Accessories & Gadgets",
-  contact_phone: "+92 317 7219621",
-  contact_whatsapp: "+923177219621",
+  contact_phone: "+92 3292718016",
+  contact_whatsapp: "+9203292718016",
   contact_email: "aimobileaccessories@gmail.com",
   store_address: "Shop #12, Ground Floor, Mobile Market, Lahore, Pakistan",
   social_facebook: "https://www.facebook.com/a.imobileaccessories",
